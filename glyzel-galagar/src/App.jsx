@@ -1,23 +1,24 @@
 import React from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { CustomCursor } from "./components/feedback/CustomCursor.jsx";
+import { Header, Footer } from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectDetailPage from "./pages/ProjectDetail.jsx";
 
 export default function App() {
-  const location = useLocation();
+  const { pathname, hash } = useLocation();
 
   React.useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [location.pathname]);
+    if (!hash) window.scrollTo({ top: 0, behavior: "auto" });
+  }, [pathname, hash]);
 
   return (
     <>
-      <CustomCursor />
+      <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
       </Routes>
+      <Footer />
     </>
   );
 }
