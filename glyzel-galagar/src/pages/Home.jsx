@@ -52,7 +52,7 @@ function Hero() {
 
 function Projects() {
   return (
-    <section id="projects" className="section section--sunken">
+    <section id="projects" className="section">
       <div className="container">
         <SectionHead eyebrow="Selected work" title="Projects">
           Open a project to see the problem it solves, how it works, the stack and full screenshots.
@@ -116,7 +116,7 @@ function SkillChip({ name }) {
 
 function About() {
   return (
-    <section id="about" className="section">
+    <section id="about" className="section section--sunken">
       <div className="container">
         <div className="about-top">
           <div>
@@ -259,8 +259,8 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Projects />
       <About />
+      <Projects />
       <GitHubActivity />
       <Experience />
       <Contact />

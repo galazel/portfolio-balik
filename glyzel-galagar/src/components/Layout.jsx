@@ -3,8 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { PROFILE } from "../data.js";
 
 const LINKS = [
-  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
