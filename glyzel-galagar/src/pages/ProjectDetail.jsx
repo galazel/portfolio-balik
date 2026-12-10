@@ -1,8 +1,8 @@
 import React from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { PROJECTS, formatDate, formatDateTime } from "../data.js";
+import { PROJECTS, OTHER_PROJECTS, formatDate, formatDateTime } from "../data.js";
 import { TechIcon } from "../components/TechIcon.jsx";
-import { BrowserFrame, PhoneFrame, DiagramFrame, Cover } from "../components/Frames.jsx";
+import { BrowserFrame, PhoneFrame, DiagramFrame } from "../components/Frames.jsx";
 import { useReveal } from "../components/Layout.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
 
@@ -76,13 +76,15 @@ function ShotList({ project, items }) {
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const i = PROJECTS.findIndex((p) => p.slug === slug);
+  // Prev/next stay within the list the project belongs to (key projects or "More on GitHub").
+  const list = PROJECTS.some((p) => p.slug === slug) ? PROJECTS : OTHER_PROJECTS;
+  const i = list.findIndex((p) => p.slug === slug);
   useReveal([slug]);
   if (i === -1) return <Navigate to="/" replace />;
 
-  const p = PROJECTS[i];
-  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
-  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  const p = list[i];
+  const prev = list[(i - 1 + list.length) % list.length];
+  const next = list[(i + 1) % list.length];
 
   return (
     <main className="container">
@@ -105,6 +107,12 @@ export default function ProjectDetailPage() {
 
       <div className="detail-grid">
         <div>
+          {p.purpose && (
+            <aside className="purpose-note reveal">
+              <strong>Learning project.</strong> {p.purpose}
+            </aside>
+          )}
+
           <section className="detail-section reveal">
             <h2>Overview</h2>
             <div className="prose">{p.description.map((d) => <p key={d.slice(0, 24)}>{d}</p>)}</div>
@@ -125,17 +133,12 @@ export default function ProjectDetailPage() {
             <ul className="feature-list">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
           </section>
 
-          <section className="detail-section">
-            <h2>Screenshots</h2>
-            {p.gallery.length > 0 ? (
+          {p.gallery.length > 0 && (
+            <section className="detail-section">
+              <h2>Screenshots</h2>
               <Gallery project={p} />
-            ) : (
-              <div className="shot">
-                <div className="shot-stage"><Cover project={p} /></div>
-                <figcaption>Screenshots of {p.title} are coming soon. The illustration above shows the layout of the results screen.</figcaption>
-              </div>
-            )}
-          </section>
+            </section>
+          )}
         </div>
 
         <aside className="aside-card">

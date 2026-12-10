@@ -1,6 +1,6 @@
 import React from "react";
-import { useLocation } from "react-router-dom";
-import { PROFILE, PROJECTS, OTHER_PROJECTS, SKILLS, EDUCATION, AWARDS } from "../data.js";
+import { useLocation, Link } from "react-router-dom";
+import { PROFILE, PROJECTS, OTHER_PROJECTS, SKILLS, EDUCATION, AWARDS, yearOf } from "../data.js";
 import { ProjectCard } from "../components/ProjectCard.jsx";
 import { TechIcon, TechRow } from "../components/TechIcon.jsx";
 import { useReveal } from "../components/Layout.jsx";
@@ -63,15 +63,19 @@ function Projects() {
 
         <div className="other-list">
           <h3>More on GitHub</h3>
+          <p className="other-intro">
+            Smaller builds and learning projects. Many of these were made to learn a specific technology
+            or concept hands-on, so they focus on that idea rather than being complete products.
+          </p>
           {OTHER_PROJECTS.map((p) => (
-            <a key={p.title} className="other-row" href={p.repo} target="_blank" rel="noreferrer">
-              <span className="other-year">{p.year}</span>
+            <Link key={p.slug} className="other-row" to={`/projects/${p.slug}`}>
+              <span className="other-year">{yearOf(p.createdAt)}</span>
               <span>
-                <span className="other-title">{p.title} <span aria-hidden="true">↗</span> <StatusBadge status={p.status || "finished"} /></span>
+                <span className="other-title">{p.title} <span aria-hidden="true">→</span> <StatusBadge status={p.status} /></span>
                 <span className="other-tagline" style={{ display: "block" }}>{p.tagline}</span>
               </span>
-              <TechRow tech={p.tech} />
-            </a>
+              <TechRow tech={p.tech} max={4} />
+            </Link>
           ))}
         </div>
       </div>
@@ -83,17 +87,14 @@ const FOCUS = [
   {
     title: "AI engineering",
     body: "LangChain and LangGraph agent workflows, retrieval-augmented generation over Qdrant and pgvector, LLM tool calling and learning analytics.",
-    proof: "REBYU · Interbyu · INFRASTRACK",
   },
   {
     title: "Full-stack products",
     body: "Spring Boot and FastAPI services, PostgreSQL data models and React front ends, from authentication to deployment.",
-    proof: "REBYU · INFRASTRACK · eBoto",
   },
   {
     title: "Mobile & hardware",
     body: "Kotlin and Jetpack Compose apps that talk to devices, maps and live location, built for real people in the field.",
-    proof: "GABAI",
   },
 ];
 
@@ -145,7 +146,6 @@ function About() {
               <span className="focus-num">0{i + 1}</span>
               <h3>{f.title}</h3>
               <p>{f.body}</p>
-              <span className="focus-proof">{f.proof}</span>
             </article>
           ))}
         </div>

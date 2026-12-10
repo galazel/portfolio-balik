@@ -12,6 +12,8 @@ const LINKS = [
 export function Header() {
   const { pathname } = useLocation();
   const [active, setActive] = React.useState(null);
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => setOpen(false), [pathname]);
 
   React.useEffect(() => {
     if (pathname !== "/") { setActive(null); return; }
@@ -28,10 +30,17 @@ export function Header() {
       <div className="container">
         <Link to="/" className="brand"><span className="brand-mark">GG</span>{PROFILE.name}</Link>
         <nav className="nav" aria-label="Main">
-          {LINKS.map((l) => (
-            <Link key={l.id} to={`/#${l.id}`} className={active === l.id ? "active" : ""}>{l.label}</Link>
-          ))}
+          <div id="nav-links" className={`nav-links${open ? " is-open" : ""}`}>
+            {LINKS.map((l) => (
+              <Link key={l.id} to={`/#${l.id}`} className={active === l.id ? "active" : ""} onClick={() => setOpen(false)}>{l.label}</Link>
+            ))}
+          </div>
           <a className="btn btn--primary btn--sm nav-cta" href={PROFILE.resume} download>Resume</a>
+          <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-links" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
