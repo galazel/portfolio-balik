@@ -1,0 +1,98 @@
+// Where and why each tool in a key project's tech stack is used.
+// Keyed by project slug, then by the exact name in that project's `tech` list.
+// `planned: true` marks a tool chosen for the project but not yet in the code.
+export const STACK_USAGE = {
+  rebyu: {
+    React: { where: "The whole learner, admin, institution and department-head web app.", why: "Four roles share one component library, so screens are built once and reused across dashboards." },
+    "Spring Boot": { where: "The main API: accounts, enrollment, assessments, billing, institutions, challenges and gamification.", why: "Most of REBYU is transactional business logic with strict roles, which Spring Security and JPA handle well." },
+    Java: { where: "Everything in the Spring Boot service, including the adaptive (BKT) and code-execution modules.", why: "Strong typing keeps a large domain with many entities and rules maintainable." },
+    FastAPI: { where: "A separate Python service for AI generation, the tutor, grading and paper import.", why: "Keeps the AI work in Python, where the LangChain and ML ecosystem lives, behind a small async API." },
+    LangGraph: { where: "The certification-generation workflow (curriculum → lessons → questions → audit) and the tutor graph.", why: "Generation is a long, multi-step run with human review points; LangGraph checkpoints it to Postgres so runs can pause, resume and recover." },
+    LangChain: { where: "Model calls, prompt templates, structured JSON output, text splitting and embeddings.", why: "One interface over chat models, so switching providers is a settings change instead of a rewrite." },
+    PostgreSQL: { where: "The main database for both services, plus LangGraph's checkpoint tables.", why: "Relational data with many joins (users, sections, attempts, mastery) and one place for workflow state." },
+    Qdrant: { where: "Retrieval for lessons and the tutor, with one vector collection per certification.", why: "Replaced local FAISS files: it is a shared service, survives container restarts, and per-certification collections stop content from leaking between exams." },
+    AWS: { where: "S3 storage for uploaded documents, lesson media and generated files.", why: "Both services read and write the same bucket, so files are not tied to one server's disk." },
+    Redis: { where: "Response caching in the Java API and model quota tracking in the Python service.", why: "Fast shared state: caches hot reads and remembers which AI models have hit their daily limits so runs switch models instead of failing." },
+    RabbitMQ: { where: "Queues between the services for certification generation, question generation and assessment events.", why: "Generation takes minutes; the API publishes a job and returns immediately, and dead-letter queues catch failed jobs." },
+    Docker: { where: "Docker Compose runs the Java API, Python API, front end, RabbitMQ and Redis together.", why: "One command brings up the full stack the same way on every machine." },
+    Judge0: { where: "The code-execution module that runs learners' answers to programming questions.", why: "Runs untrusted code in a sandbox across many languages without hosting compilers myself." },
+    "TanStack Query": { where: "Data fetching and caching across the front end (used in over 140 files).", why: "Handles caching, loading states and refetching so pages stay in sync with the API without hand-written state." },
+    "Tailwind CSS": { where: "All front-end styling.", why: "Fast, consistent styling across a large number of screens." },
+    Python: { where: "The AI service: agents, RAG, the BKT model maths and the exam-paper importer.", why: "The language of the LLM and ML libraries the AI features depend on." },
+    Supabase: { where: "Sign-in on the front end and the hosted Postgres database.", why: "Managed auth and a managed database, so I did not have to run either myself; REBYU's data still goes through its own API." },
+    Railway: { where: "Hosts the production backend services.", why: "Deploys the Docker images straight from the repo with little setup." },
+  },
+
+  interbyu: {
+    React: { where: "The applicant interview room, resume upload and the recruiter screens.", why: "A live interview needs a responsive UI that updates as the AI asks and evaluates questions." },
+    Python: { where: "The whole backend: agents, graphs, transcription and APIs.", why: "The AI and speech libraries the product depends on are Python-first." },
+    FastAPI: { where: "The interview, resume and jobs APIs.", why: "Async endpoints suit long AI calls and streaming responses." },
+    LangGraph: { where: "Two workflows: the interview (criteria → questions → answer evaluation) and resume analysis (load → clean → split → retrieve → coaching plan).", why: "Each interview is a stateful, multi-step conversation; a graph makes each step explicit and testable." },
+    LangChain: { where: "The eight agents: interviewer, question generator, answer evaluator, resume analyzer, career coach and others.", why: "Shared prompts, model wrappers and document loaders across all agents." },
+    Groq: { where: "The LLM behind every agent.", why: "Very low latency, which matters when the AI has to reply in a live interview." },
+    Qdrant: { where: "Stores resume chunks for retrieval during analysis and coaching.", why: "Lets the coach ground its advice in the candidate's actual resume." },
+    PostgreSQL: { where: "Users, jobs, interviews and results.", why: "Relational data that recruiters filter and compare." },
+    AWS: { where: "Amazon Cognito for real sign-in accounts.", why: "Managed user pools and JWTs instead of building authentication myself." },
+    TypeScript: { where: "The entire front end.", why: "Typed API responses catch mistakes in the interview flow before runtime." },
+    "Tailwind CSS": { where: "All front-end styling.", why: "Quick, consistent UI work." },
+    WebRTC: { where: "The interview room: camera and microphone capture with getUserMedia and MediaRecorder.", why: "Gives a real video-call feel; recorded answers go to the backend, where faster-whisper transcribes them." },
+    Vercel: { where: "Hosting for the React front end.", why: "Simple static deploys with preview builds." },
+  },
+
+  gabai: {
+    Kotlin: { where: "The Android companion app for guardians.", why: "The modern standard for native Android." },
+    "Jetpack Compose": { where: "Every app screen: onboarding, dashboard, child profile, trips, SOS and pairing.", why: "Declarative UI makes live status (battery, alerts, trip progress) simple to keep up to date." },
+    Python: { where: "The backend service.", why: "Fast to build, and it shares a language with the AI work." },
+    FastAPI: { where: "Sign-up, login, Google sign-in and profile endpoints.", why: "Lightweight and quick to build REST APIs for the app." },
+    LangChain: { planned: true, where: "The glasses' AI assistant.", why: "Will connect the vision model, prompts and tools that describe the wearer's surroundings." },
+    OpenRouter: { planned: true, where: "Model access for the assistant.", why: "One API key for many vision models, so the team can compare them for accuracy and cost." },
+    "Google Maps SDK": { planned: true, where: "Live trip tracking in the companion app.", why: "Will show the wearer's position and route to guardians in real time." },
+    Retrofit: { where: "The app's API client for authentication and profile calls.", why: "Type-safe HTTP calls from Kotlin to the FastAPI backend." },
+    SQLAlchemy: { where: "The backend's data models and database sessions.", why: "Maps Python classes to tables and keeps queries safe." },
+    PostgreSQL: { where: "User accounts and guardian data.", why: "Reliable relational storage for linked people, devices and alerts." },
+    Android: { where: "The companion app platform.", why: "Most of the target users in the Philippines use Android phones." },
+    CameraX: { where: "The Scan screen that reads the QR code on the glasses to pair them.", why: "Handles the camera preview and lifecycle reliably across many Android devices." },
+    "ESP32-S3": { where: "The board inside the glasses (Seeed XIAO ESP32-S3 Sense).", why: "Tiny, low-power, with a camera, microphone and Wi-Fi built in, which is everything the frame needs." },
+  },
+
+  infrastrack: {
+    React: { where: "The client and contractor web app: projects, schedules, progress photos and the AI chat.", why: "Component-based UI for a dashboard with many views of the same project data." },
+    "Spring Boot": { where: "Six microservices: account, project, conversation, AI, the API gateway and service discovery.", why: "Each part of the system can be built, deployed and scaled on its own." },
+    LangChain4j: { where: "The AI service: the contractor assistant and document ingestion.", why: "Brings LLM chat, memory and RAG into Java, so the AI service fits the rest of the Spring stack." },
+    pgvector: { where: "The embedding store for ingested project documents.", why: "Vector search inside PostgreSQL, so there is no separate vector database to run." },
+    PostgreSQL: { where: "Each service's own data, and the vector store.", why: "One proven database for both relational data and embeddings." },
+    AWS: { where: "Amazon Cognito: every service and the gateway validate Cognito JWTs.", why: "Managed sign-in, with one identity across all microservices." },
+    "Spring Security": { where: "Each service runs as an OAuth2 resource server.", why: "Every request is authenticated even when it reaches a service directly." },
+    Hibernate: { where: "JPA entities in the account, project and conversation services.", why: "Maps the domain (users, projects, schedules, images) to tables without hand-written SQL." },
+    "TanStack Query": { where: "Data fetching in the front end.", why: "Caching and refetching for project data that changes as work progresses." },
+    "Tailwind CSS": { where: "All front-end styling.", why: "Consistent, quick styling." },
+    "Spring Cloud": { where: "Gateway routing, Eureka service discovery and OpenFeign calls between services.", why: "Services find and call each other by name instead of hard-coded addresses." },
+    Java: { where: "All six backend services.", why: "The team's main backend language, and a strong fit for Spring." },
+    TypeScript: { where: "Front-end tooling.", why: "Type checking for the API layer." },
+    OpenAI: { where: "GPT-4o for the assistant and text-embedding-3-small for document embeddings.", why: "Good answers to construction questions, plus cheap, accurate embeddings for retrieval." },
+    Docker: { where: "A Dockerfile per service and a Compose file for the whole backend.", why: "Runs six services and their dependencies with one command." },
+    Vercel: { where: "Hosting for the React front end.", why: "Simple static deploys." },
+  },
+
+  "e-boto": {
+    "C#": { where: "The whole desktop application: forms, controllers and data access.", why: "The language of the .NET desktop stack the course used." },
+    ".NET Framework": { where: "The runtime for the app.", why: "Runs natively on the Windows machines used for school elections." },
+    "Windows Forms": { where: "Every screen: login, voter dashboard, ballot, and the admin election, candidate and results panels.", why: "Fast to build data-heavy desktop forms with a visual designer." },
+    "Entity Framework": { where: "An EDMX data model and DbContext used by every controller.", why: "Query voters, candidates and votes as objects instead of writing SQL by hand." },
+    "SQL Server": { where: "Stores elections, positions, candidates, voters and ballots.", why: "Relational integrity, so each voter can vote only once per election." },
+  },
+
+  artstream: {
+    Java: { where: "The whole desktop app.", why: "The course language, and a good fit for object-oriented design of artists, clients and commissions." },
+    JavaFX: { where: "FXML screens for login, the artist and client dashboards, and the commission forms for each art style.", why: "Desktop UI with layouts kept separate from controller code." },
+    Hibernate: { where: "User and Artist entities, and saving new accounts at registration.", why: "Maps the account model to tables without hand-written SQL." },
+    MySQL: { where: "Accounts, artists and commission requests.", why: "A simple relational database the whole team could run locally." },
+    Maven: { where: "Build and dependencies (JavaFX, Hibernate and the MySQL driver).", why: "Reproducible builds for every team member." },
+  },
+
+  "ethereal-vision": {
+    HTML: { where: "Every page: home, popular, hot, portrait, full-body and about.", why: "A static site is all an art-commission showcase needs." },
+    CSS: { where: "Layout and styling for the galleries and pages.", why: "Full control over a visual, art-first design." },
+    JavaScript: { where: "The commission request form and the login and registration forms.", why: "Client-side validation and interactivity without a framework." },
+  },
+};

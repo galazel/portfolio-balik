@@ -5,6 +5,7 @@ import { TechIcon } from "../components/TechIcon.jsx";
 import { BrowserFrame, PhoneFrame, DiagramFrame } from "../components/Frames.jsx";
 import { useReveal } from "../components/Layout.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
+import { STACK_USAGE } from "../stackUsage.js";
 
 // Consecutive phone screenshots sit side by side; everything else gets its own row.
 function groupGallery(items) {
@@ -137,6 +138,27 @@ export default function ProjectDetailPage() {
             <section className="detail-section">
               <h2>Screenshots</h2>
               <Gallery project={p} />
+            </section>
+          )}
+
+          {STACK_USAGE[p.slug] && (
+            <section className="detail-section reveal">
+              <h2>How the stack is used</h2>
+              <p className="stack-usage-intro">Where each tool appears in {p.title}, and why I chose it.</p>
+              <ul className="stack-usage">
+                {p.tech.filter((t) => STACK_USAGE[p.slug][t]).map((t) => {
+                  const u = STACK_USAGE[p.slug][t];
+                  return (
+                    <li key={t} className="stack-usage-item">
+                      <div className="stack-usage-name"><TechIcon name={t} /><strong>{t}</strong>{u.planned && <span className="tag stack-planned">Planned</span>}</div>
+                      <dl>
+                        <div><dt>Where</dt><dd>{u.where}</dd></div>
+                        <div><dt>Why</dt><dd>{u.why}</dd></div>
+                      </dl>
+                    </li>
+                  );
+                })}
+              </ul>
             </section>
           )}
         </div>
