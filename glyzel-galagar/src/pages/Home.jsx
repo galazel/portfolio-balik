@@ -18,32 +18,58 @@ function SectionHead({ eyebrow, title, children }) {
   );
 }
 
+const CORE_STACK = ["Java", "Spring Boot", "React", "TypeScript", "Python", "FastAPI", "LangGraph", "PostgreSQL", "AWS", "Docker"];
+
 function Hero() {
+  const total = PROJECTS.length + OTHER_PROJECTS.length;
+  const building = PROJECTS.find((p) => p.slug === "gabai");
   return (
     <section className="hero">
       <div className="container hero-grid">
-        <div>
-          <span className="status"><span className="status-dot" />Open to full-stack and AI engineering roles</span>
+        <div className="hero-copy">
+          <span className="hero-status"><span className="status-dot" aria-hidden="true" />Open to full-stack and AI engineering roles</span>
+          <p className="hero-role">{PROFILE.role}</p>
           <h1>{PROFILE.name}</h1>
           <p className="hero-lede">
-            Full-stack developer and AI engineer in {PROFILE.location}. I build complete products: secure APIs,
-            data models, AI pipelines and the interfaces people actually use.
+            I build complete products, from <strong>secure Spring Boot and FastAPI backends</strong> to{" "}
+            <strong>LangGraph AI pipelines</strong> and the React interfaces people actually use.
           </p>
           <div className="hero-actions">
             <a className="btn btn--primary" href="#projects">View projects <span aria-hidden="true">→</span></a>
             <a className="btn btn--outline" href={PROFILE.resume} download>Download resume</a>
-            <a className="btn btn--outline" href={PROFILE.github} target="_blank" rel="noreferrer">
-              <img src="/tech/svg/github.svg" alt="" width="16" height="16" />GitHub
+            <a className="btn btn--outline btn--icon" href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <img src="/tech/svg/github.svg" alt="" width="18" height="18" />
+            </a>
+            <a className="btn btn--outline btn--icon" href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
             </a>
           </div>
-          <div className="hero-facts">
-            <div><div className="fact-value">{PROJECTS.length + OTHER_PROJECTS.length}</div><div className="fact-label">Projects built</div></div>
-            <div><div className="fact-value">3</div><div className="fact-label">AI products shipped</div></div>
-            <div><div className="fact-value">2</div><div className="fact-label">IT quiz podiums</div></div>
+
+          <div className="hero-stack">
+            <span className="hero-stack-label">Core stack</span>
+            <div className="hero-stack-icons">{CORE_STACK.map((t) => <TechIcon key={t} name={t} />)}</div>
           </div>
+
+          <dl className="hero-facts">
+            <div><dt>Projects built</dt><dd>{total}</dd></div>
+            <div><dt>AI products shipped</dt><dd>3</dd></div>
+            <div><dt>IT quiz podiums, 1 win</dt><dd>2</dd></div>
+          </dl>
         </div>
+
         <div className="hero-portrait">
           <img className="portrait" src="/img/glyzel.jpg" alt={`Portrait of ${PROFILE.name}`} />
+          <span className="hero-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            {PROFILE.location}
+          </span>
+          {building && (
+            <Link to={`/projects/${building.slug}`} className="hero-building">
+              <span className="hero-building-label"><span className="pulse-dot" aria-hidden="true" />Currently building</span>
+              <strong>{building.title}</strong>
+              <span>{building.tagline}</span>
+            </Link>
+          )}
         </div>
       </div>
     </section>
