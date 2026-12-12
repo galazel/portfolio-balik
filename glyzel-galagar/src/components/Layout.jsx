@@ -28,7 +28,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="container">
-        <Link to="/" className="brand"><span className="brand-mark">GG</span>{PROFILE.name}</Link>
+        <Link to="/" className="brand"><img className="brand-logo" src="/icon-512.png" alt="" width="40" height="40" />{PROFILE.name}</Link>
         <nav className="nav" aria-label="Main">
           <div id="nav-links" className={`nav-links${open ? " is-open" : ""}`}>
             {LINKS.map((l) => (

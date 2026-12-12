@@ -403,7 +403,7 @@ img[src$="/railway.svg"] { filter: invert(1); }
 .hero-stack { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-7); }
 .hero-stack-label { font-family: var(--font-mono, monospace); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
 .hero-stack-icons { display: flex; gap: 8px; flex-wrap: wrap; }
-.hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-6) 0 0; padding: 0; border: 0; max-width: 600px; }
+.hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-7) 0 0; padding: 0; border: 0; max-width: 600px; }
 .hero-facts > div { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .hero-facts dt { font-size: var(--text-xs); color: var(--text-muted); margin-top: 4px; }
 .hero-facts dd { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; color: var(--text-heading); letter-spacing: -0.02em; line-height: 1.1; }
@@ -433,3 +433,4 @@ img[src$="/railway.svg"] { filter: invert(1); }
   .hero-stack { gap: var(--space-2); }
 }
 .hero-actions .btn.btn--icon { flex: 0 0 44px; }
+.brand-logo { width: 40px; height: 40px; object-fit: contain; flex: none; }
