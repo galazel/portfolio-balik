@@ -276,6 +276,7 @@ const ALL_PROJECTS = [
     createdAt: "2024-02-20T23:12:28Z",
     updatedAt: "2025-09-09T18:01:07Z",
     tech: ["HTML", "CSS", "JavaScript"],
+    live: "https://galazel.github.io/ethereal-vision/Website/HTML/home.html",
     repo: gh("ethereal-vision"),
     cover: { kind: "web", src: img("ethereal-vision", "home.jpg") },
     gallery: [
