@@ -45,7 +45,7 @@ function Hero() {
 
           <dl className="hero-facts">
             <div><dt>Projects built</dt><dd>{total}</dd></div>
-            <div><dt>AI products shipped</dt><dd>3</dd></div>
+            <div><dt>AI products shipped</dt><dd>2</dd></div>
             <div><dt>IT quiz podiums, 1 win</dt><dd>2</dd></div>
           </dl>
         </div>
