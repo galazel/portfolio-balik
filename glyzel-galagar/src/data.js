@@ -291,7 +291,7 @@ const ALL_PROJECTS = [
 
 // Featured projects in the order they appear on the site. Edit this list to reorder.
 // Any project not listed here is added after these, newest first.
-const ORDER = ["gabai", "rebyu", "interbyu", "infrastrack", "e-boto", "artstream", "ethereal-vision"];
+const ORDER = ["gabai", "rebyu", "interbyu", "ethereal-vision", "e-boto", "artstream", "infrastrack"];
 const rank = (p) => { const i = ORDER.indexOf(p.slug); return i === -1 ? ORDER.length : i; };
 // status: "ongoing" | "finished"
 export const PROJECTS = [...ALL_PROJECTS].sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt));
