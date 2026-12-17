@@ -102,7 +102,7 @@ const ALL_PROJECTS = [
     createdAt: "2026-07-25T20:50:55Z",
     updatedAt: "2026-08-19T22:31:54Z",
     tech: ["React", "Python", "FastAPI", "LangGraph", "LangChain", "Groq", "Qdrant", "PostgreSQL", "AWS", "TypeScript", "Tailwind CSS", "WebRTC", "Vercel"],
-    live: "https://interbyu.vercel.app/",
+    live: "https://frontend-production-ae0eb307.up.railway.app/",
     repo: gh("interbyu"),
     cover: { kind: "web", src: img("interbyu", "jobs.png") },
     gallery: [
